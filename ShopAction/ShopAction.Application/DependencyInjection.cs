@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using ShopAction.Application.Features.Permissions;
+using ShopAction.Application.Features.Roles;
 using ShopAction.Application.Features.Users;
 
 namespace ShopAction.Application
@@ -10,6 +11,7 @@ namespace ShopAction.Application
         {
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IPermissionService, PermissionService>();
+            services.AddScoped<IRoleService, RoleService>();
             return services;
         }
     }
