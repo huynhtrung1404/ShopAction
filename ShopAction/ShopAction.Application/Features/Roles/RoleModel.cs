@@ -14,3 +14,4 @@ public record EditRoleRequest(Guid Id, string Name, string Description);
 
 public record AdjustSystemRoleRequest(Guid Id, bool IsSystemRole);
 
+
