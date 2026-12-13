@@ -1,22 +1,50 @@
-# Shop Action
+# 🛒 ShopAction
 
-## Introduction
-ShopAction is my first project to learn ASP.Net Core, docker, podman, Vuejs and angular. It is a small project about ecommerce. This app run on ASP.NET Core, a free, cross-platform and open-source application runtime. It is an online product catalog that customers can browse by category and page, a shopping cart where users can add and remove products, and a checkout where customers can enter their shipping details.
+A small **eCommerce learning project** built with **ASP.NET Core (.NET 11) Minimal APIs**, **Clean Architecture** and **PostgreSQL**.
 
-## Technology
-- ASP.Net Core 5.0
-- Microsoft SQL Server
-- Docker
-- Angular 10
-- MediatR
-- AutoMapper
 ## Overview
 
-### Domain
- This project contain entities, which mapping with database column
-### Application
- Contain all business of project. It dependent on domain layer, but independent on any service or another layer.
-### Infrastructure
- This service can be used to connect with external service (database, another service, facebook, etc...)
-### Web
- Contain all API, define routing, transport data from frontend (such as Postman, swagger, or front end web service, etc...).
+ShopAction started in 2020 as a personal playground to learn ASP.NET Core, Docker and modern .NET practices. It has recently been upgraded to **.NET 11** with **EF Core 11 (Npgsql/PostgreSQL)**.
+
+The API currently implements the **Users module** — paged listing, detail, create, update, delete and change password — exposed as Minimal API endpoints with **Swagger UI** in Development. Database migrations are applied automatically at startup. Product catalog, shopping cart and checkout are the next milestones.
+
+> ⚠️ Learning project under active development — not production-ready.
+
+## Tech Stack
+
+- **.NET 11** — ASP.NET Core Minimal APIs
+- **EF Core 11 + Npgsql** — PostgreSQL, code-first migrations
+- **Swashbuckle** — Swagger / OpenAPI
+- **.NET Aspire AppHost** — orchestration (work in progress)
+- **xUnit** — integration test project (scaffolding)
+- **GitHub Actions** — build & publish CI on `develop`, `master`, `feature/**`
+
+## Architecture
+
+The solution follows **Clean Architecture** — dependencies always point inward, the Domain knows nothing about anyone:
+
+- **ShopAction.Domain** — entities and repository/unit-of-work abstractions
+- **ShopAction.Application** — feature-oriented services (e.g. `Features/Users`), specifications, common interfaces
+- **ShopAction.Infrastructure** — `AppDbContext`, generic repositories, unit of work, EF Core migrations
+- **ShopAction.Web** — Minimal API endpoints, Swagger, DI composition root
+- **ShopAction.CrossCutting** — shared constants/extensions (scaffolding)
+- **ShopAction.AppHost** — .NET Aspire orchestrator (empty shell for now)
+- **ShopAction.IntegrationTest** — xUnit test project (scaffolding)
+
+**Patterns:** Repository, Unit of Work, Specification, Dependency Injection — each layer registers itself via its own `AddApplication()` / `AddInfrastructure()` extensions.
+
+## Getting Started
+
+You need the **.NET 11 SDK** and a **PostgreSQL** instance. Point the `DefaultConnection` connection string at your database (defaults are in `appsettings.Development.json`), then run the `ShopAction.Web` project. Migrations run automatically; open `/swagger` to explore the API.
+
+## Roadmap
+
+- Product catalog, shopping cart & checkout
+- JWT authentication
+- Real integration tests
+- Wire up the Aspire AppHost & modernize the legacy Dockerfile
+- A frontend client
+
+## License
+
+No license yet — for learning purposes only.
